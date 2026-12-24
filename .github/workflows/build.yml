@@ -1,0 +1,30 @@
+name: Build IslandProbe
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos
+        run: |
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/theos/sdks"
+          curl -fsSL https://github.com/theos/sdks/archive/refs/heads/master.zip -o /tmp/sdks.zip
+          unzip -q /tmp/sdks.zip -d /tmp
+          cp -R /tmp/sdks-master/iPhoneOS16.5.sdk "$HOME/theos/sdks/"
+          brew install ldid
+      - name: Build package
+        run: |
+          export THEOS="$HOME/theos"
+          make package FINALPACKAGE=1
+          sh scripts/audit.sh .theos/_/ 2>/dev/null || true
+          ls -l packages/*.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: islandprobe-deb
+          path: packages/*.deb
+          if-no-files-found: error

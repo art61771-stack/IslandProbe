@@ -1,0 +1,9 @@
+Package: com.zuotian.islandprobe
+Name: IslandProbe
+Version: 0.1.0
+Architecture: iphoneos-arm64e
+Description: Opt-in Dynamic Island diagnostic logger
+Maintainer: ZuoTian
+Author: ZuoTian
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader

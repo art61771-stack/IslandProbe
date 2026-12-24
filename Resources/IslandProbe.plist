@@ -1,0 +1,1 @@
+{ entry = { bundle = IslandProbePrefs; cell = PSLinkCell; detail = IslandProbePrefsController; isController = 1; label = "IslandProbe"; }; }
